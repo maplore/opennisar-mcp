@@ -1,0 +1,13 @@
+{
+  "name": "opennisar",
+  "version": "0.1.0",
+  "description": "Connects AI assistants to OpenNISAR'\''s live NASA-ISRO NISAR dual-band L+S radar observatory (keyless Streamable HTTP at https://api.opennisar.org/mcp, 6 strictly read-only tools): 50 Himalayan Watch active corridors, 51 global/India archive AOIs, zonal radar backscatter and ground-shift statistics, NASA ASF granule provenance, rapid disaster alerts, and signed STAC 1.0.0 evidence cards.",
+  "author": {
+    "name": "Maplore",
+    "url": "https://opennisar.org"
+  },
+  "homepage": "https://opennisar.org/mcp/",
+  "repository": "https://github.com/maplore/opennisar-mcp",
+  "license": "Apache-2.0",
+  "mcpServers": "./.mcp.json"
+}

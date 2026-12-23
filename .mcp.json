@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "opennisar": {
+      "type": "http",
+      "url": "https://api.opennisar.org/mcp"
+    }
+  }
+}
