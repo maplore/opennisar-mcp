@@ -10,16 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate all JSON manifests and check for invalid escapes
+      - name: Validate all JSON manifests and required fields
         run: |
           python3 - << 'EOF'
-          import json, pathlib, sys
+          import json, pathlib
           root = pathlib.Path(".")
           files = sorted(p for p in root.rglob("*.json") if ".git" not in p.parts)
           assert files, "No JSON files found"
+          bad_seq = chr(92) + "'"
           for p in files:
               raw = p.read_text(encoding="utf-8")
-              assert "\'" not in raw, f"Invalid apostrophe escape in {p}"
+              assert bad_seq not in raw, f"Invalid backslash-apostrophe escape in {p}"
               data = json.loads(raw)
               assert isinstance(data, dict) and data, f"Invalid top-level object in {p}"
               print(f"OK: {p}")
