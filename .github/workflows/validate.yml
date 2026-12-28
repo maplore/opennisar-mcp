@@ -1,0 +1,32 @@
+name: Validate Plugin Manifests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate all JSON manifests and check for invalid escapes
+        run: |
+          python3 - << 'EOF'
+          import json, pathlib, sys
+          root = pathlib.Path(".")
+          files = sorted(p for p in root.rglob("*.json") if ".git" not in p.parts)
+          assert files, "No JSON files found"
+          for p in files:
+              raw = p.read_text(encoding="utf-8")
+              assert "\'" not in raw, f"Invalid apostrophe escape in {p}"
+              data = json.loads(raw)
+              assert isinstance(data, dict) and data, f"Invalid top-level object in {p}"
+              print(f"OK: {p}")
+          pj = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
+          for key in ("name", "version", "description", "author", "homepage", "repository", "license"):
+              assert pj.get(key), f"Missing required key {key} in plugin.json"
+          mj = json.loads((root / "mcp.json").read_text(encoding="utf-8"))
+          assert "opennisar" in mj.get("mcpServers", {}), "Missing opennisar in mcp.json"
+          print("All manifest checks passed!")
+          EOF
